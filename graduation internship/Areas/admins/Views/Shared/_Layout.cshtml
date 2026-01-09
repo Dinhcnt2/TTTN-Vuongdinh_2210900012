@@ -1,0 +1,77 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <title>Admin - @ViewData["Title"]</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+<body>
+
+    <div class="d-flex">
+
+        <!-- SIDEBAR -->
+        <div class="bg-dark text-white p-3" style="width:250px; min-height:100vh">
+            <h4 class="text-center">ADMIN PANEL</h4>
+            <hr />
+
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link text-white"
+                       asp-area="admins"
+                       asp-controller="Home"
+                       asp-action="Index">
+                        🏠 Dashboard
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link text-white"
+                       asp-area="admins"
+                       asp-controller="Saches"
+                       asp-action="Index">
+                        📚 Quản lý Sách
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link text-white"
+                       asp-area="admins"
+                       asp-controller="DanhMucs"
+                       asp-action="Index">
+                        🗂 Danh mục
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link text-white"
+                       asp-area="admins"
+                       asp-controller="NguoiDungs"
+                       asp-action="Index">
+                        👤 Người dùng
+                    </a>
+                </li>
+
+                <li class="nav-item mt-3">
+                    <a class="nav-link text-danger"
+                       asp-area=""
+                       asp-controller="Home"
+                       asp-action="Index">
+                        ⬅ Về trang user
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- CONTENT -->
+        <div class="flex-grow-1 p-4">
+            @RenderBody()
+        </div>
+
+    </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @RenderSection("Scripts", required: false)
+
+</body>
+</html>

@@ -1,0 +1,93 @@
+﻿@{
+    ViewData["Title"] = "Giới thiệu cửa hàng";
+}
+
+<style>
+    .container {
+        margin-top: 30px;
+    }
+
+    .hero-banner {
+        background: linear-gradient(135deg, #f3f6ff, #e0ebff);
+        border-radius: 20px;
+        padding: 40px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        animation: fadeIn 1s ease;
+    }
+
+        .hero-banner h1 {
+            font-size: 2.8rem;
+            color: #4f46e5;
+        }
+
+        .hero-banner p {
+            font-size: 1.2rem;
+            color: #555;
+            margin-top: 15px;
+        }
+
+    .card {
+        border-radius: 20px;
+        border: none;
+        transition: all 0.4s ease;
+        box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+        padding: 20px;
+        text-align: center;
+    }
+
+        .card img {
+            max-height: 180px;
+            margin-bottom: 15px;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+    @@keyframes fadeIn {
+        from
+
+    {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    }
+</style>
+
+<div class="container">
+    <div class="hero-banner">
+        <h1>Chào mừng đến với BookStore Online!</h1>
+        <p>Khám phá hàng ngàn đầu sách, cập nhật các chương trình khuyến mãi và trải nghiệm mua sách trực tuyến hiện đại.</p>
+    </div>
+
+    <div class="row mt-5 g-4">
+        <div class="col-md-4">
+            <div class="card">
+                <img src="https://cdn-icons-png.flaticon.com/512/29/29302.png" class="img-fluid" />
+                <h5>Sách bán chạy</h5>
+                <p>Những đầu sách hot nhất được nhiều độc giả yêu thích.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <img src="https://cdn-icons-png.flaticon.com/512/189/189699.png" class="img-fluid" />
+                <h5>Khuyến mãi đặc biệt</h5>
+                <p>Giảm giá và ưu đãi hấp dẫn dành riêng cho bạn.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <img src="https://cdn-icons-png.flaticon.com/512/1055/1055646.png" class="img-fluid" />
+                <h5>Miễn phí vận chuyển</h5>
+                <p>Đơn hàng trên 200k sẽ được giao miễn phí toàn quốc.</p>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,167 @@
+﻿@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<style>
+    body {
+        background: linear-gradient(120deg, #f6f9ff, #e9efff);
+    }
+
+    /* Sửa lại keyframes đúng cú pháp */
+    @@keyframes fadeIn {
+        from
+
+    {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    }
+
+    .hero {
+        min-height: 90vh;
+        display: flex;
+        align-items: center;
+        animation: fadeIn 1s ease;
+    }
+
+    .hero-title {
+        font-size: 3.2rem;
+        font-weight: 800;
+        color: #2b2b2b;
+    }
+
+        .hero-title span {
+            color: #4f46e5;
+        }
+
+    .hero-desc {
+        font-size: 1.2rem;
+        color: #555;
+        margin-top: 15px;
+    }
+
+    .hero-btn {
+        padding: 14px 28px;
+        border-radius: 30px;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 10px 30px rgba(79,70,229,0.3);
+    }
+
+        .hero-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(79,70,229,0.45);
+        }
+
+    .card {
+        border-radius: 20px;
+        border: none;
+        transition: all 0.4s ease;
+        box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+    }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+    .icon {
+        font-size: 3rem;
+        color: #4f46e5;
+    }
+
+    /* Menu Login/Register */
+    .navbar-custom {
+        display: flex;
+        justify-content: flex-end;
+        padding: 15px 30px;
+        background-color: #ffffffcc;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+
+        .navbar-custom a {
+            margin-left: 20px;
+            font-weight: 600;
+            color: #4f46e5;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+            .navbar-custom a:hover {
+                color: #2b2b2b;
+            }
+</style>
+
+<!-- Menu Login/Register -->
+<div class="navbar-custom">
+    <a asp-controller="Login" asp-action="Index">Đăng nhập</a>
+    <a asp-controller="Register" asp-action="Index">Đăng ký</a>
+</div>
+
+<!-- Hero Section -->
+<div class="container hero">
+    <div class="row align-items-center">
+        <div class="col-md-6">
+            <h1 class="hero-title">
+                BookStore <span>Online</span>
+            </h1>
+
+            <p class="hero-desc">
+                Nền tảng bán sách trực tuyến hiện đại, thân thiện và dễ sử dụng.
+                Mang tri thức đến gần bạn hơn mỗi ngày.
+            </p>
+
+            <div class="mt-4">
+                <a class="btn btn-primary hero-btn" asp-controller="Sach" asp-action="Index">
+                    📚 Khám phá sách
+                </a>
+
+                <a class="btn btn-outline-secondary hero-btn ms-3" asp-controller="Home" asp-action="Privacy">
+                    ℹ Giới thiệu
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-6 text-center">
+            <img src="https://cdn-icons-png.flaticon.com/512/29/29302.png"
+                 class="img-fluid"
+                 style="max-height:380px; animation: fadeIn 1.3s ease;">
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="container my-5">
+    <div class="row text-center g-4">
+        <div class="col-md-4">
+            <div class="card p-4">
+                <div class="icon">🚀</div>
+                <h5 class="mt-3">Nhanh & mượt</h5>
+                <p>Giao diện tối ưu, tải nhanh, trải nghiệm mượt mà.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-4">
+                <div class="icon">📖</div>
+                <h5 class="mt-3">Kho sách lớn</h5>
+                <p>Hàng nghìn đầu sách thuộc nhiều thể loại.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-4">
+                <div class="icon">🔐</div>
+                <h5 class="mt-3">An toàn</h5>
+                <p>Bảo mật tài khoản và thanh toán tuyệt đối.</p>
+            </div>
+        </div>
+    </div>
+</div>

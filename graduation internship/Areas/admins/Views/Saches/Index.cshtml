@@ -1,0 +1,74 @@
+﻿@model IEnumerable<graduation_internship.Models.Sach>
+
+@{
+    ViewData["Title"] = "Danh sách sách";
+}
+
+<h1>Danh sách sách</h1>
+
+<p>
+    <a asp-area="admins"
+       asp-controller="Saches"
+       asp-action="Create"
+       class="btn btn-primary">
+        Thêm sách mới
+    </a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.TenSach)</th>
+            <th>@Html.DisplayNameFor(model => model.GiaBan)</th>
+            <th>@Html.DisplayNameFor(model => model.GiaNhap)</th>
+            <th>@Html.DisplayNameFor(model => model.MoTa)</th>
+            <th>@Html.DisplayNameFor(model => model.NamXuatBan)</th>
+            <th>@Html.DisplayNameFor(model => model.SoTrang)</th>
+            <th>@Html.DisplayNameFor(model => model.Isbn)</th>
+            <th>Danh mục</th>
+            <th>Nhà xuất bản</th>
+            <th>Chức năng</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.TenSach</td>
+                <td>@item.GiaBan</td>
+                <td>@item.GiaNhap</td>
+                <td>@item.MoTa</td>
+                <td>@item.NamXuatBan</td>
+                <td>@item.SoTrang</td>
+                <td>@item.Isbn</td>
+                <td>@item.DanhMuc?.DanhMucId</td>
+                <td>@item.NhaXuatBan?.NhaXuatBanId</td>
+                <td>
+                    <a asp-area="admins"
+                       asp-controller="Saches"
+                       asp-action="Edit"
+                       asp-route-id="@item.SachId"
+                       class="btn btn-warning btn-sm">
+                        Sửa
+                    </a>
+
+                    <a asp-area="admins"
+                       asp-controller="Saches"
+                       asp-action="Details"
+                       asp-route-id="@item.SachId"
+                       class="btn btn-info btn-sm">
+                        Chi tiết
+                    </a>
+
+                    <a asp-area="admins"
+                       asp-controller="Saches"
+                       asp-action="Delete"
+                       asp-route-id="@item.SachId"
+                       class="btn btn-danger btn-sm">
+                        Xóa
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
